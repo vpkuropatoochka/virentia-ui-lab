@@ -1,1 +1,9 @@
-{"seed":3103,"blocks":10,"warmup":5,"operations":20,"sizes":{"A":100,"A2":100,"B":1000},"thresholdMs":2,"bootstrap":10000}
+{
+  "seed": 3103,
+  "blocks": 10,
+  "warmup": 5,
+  "operations": 20,
+  "sizes": { "A": 100, "A2": 100, "B": 1000 },
+  "thresholdMs": 2,
+  "bootstrap": 10000
+}

@@ -5,7 +5,9 @@
   "scripts": {
     "build": "tsc --noEmit && vite build --base=./",
     "dev": "vite",
-    "experiment": "npm run build && node experiment/run.mjs"
+    "experiment": "npm run build && node experiment/run.mjs",
+    "check": "biome check .",
+    "format": "biome check --write ."
   },
   "keywords": [],
   "author": "",
@@ -21,5 +23,8 @@
     "typescript": "7.0.2",
     "vite": "8.4.2"
   },
-  "private": "true"
+  "private": true,
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
+  }
 }

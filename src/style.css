@@ -1,1 +1,213 @@
-:root{font:16px/1.5 system-ui,sans-serif;color:#1c342f;background:#f4f6f1}main{max-width:640px;margin:auto;padding:7vh 20px}header{border-top:4px solid #29674f;padding-top:22px}header small{letter-spacing:.13em}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.04;margin:.4em 0}form,ul{background:white;border:1px solid #cbd6cc;border-radius:10px;padding:20px}section{display:flex;gap:8px;margin:.4em 0 .8em}input,button{font:inherit}input[type=text],#title{min-width:0;flex:1;padding:8px}button{cursor:pointer;padding:7px 14px}button:disabled{cursor:default}h2{display:flex;align-items:baseline;justify-content:space-between}h2 small,footer{font-size:.875rem;font-weight:400}ul{list-style:none;padding:0 16px}.row{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid #e4e9e3;background:white;text-align:left;min-height:44px}.row[aria-pressed=true]{color:#496d60;text-decoration:line-through}a{color:#235e48}[role=alert]{color:#9e321b}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px dashed #111;
+  outline-offset: 3px;
+}
+:root {
+  color: #151515;
+  background: #fafafa;
+  font:
+    16px / 1.5 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  accent-color: #111;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 880px;
+  margin: auto;
+  padding: 0 clamp(16px, 5vw, 46px) 28px;
+}
+nav,
+nav div,
+.entry,
+h2,
+dl {
+  display: flex;
+  align-items: center;
+}
+nav {
+  justify-content: space-between;
+  border-bottom: 1px solid #222;
+  padding: 20px 0;
+  gap: 12px;
+}
+nav strong {
+  font-size: 21px;
+  letter-spacing: -0.06em;
+}
+nav i {
+  font:
+    italic 22px Georgia,
+    serif;
+}
+nav div {
+  gap: 4px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+nav a {
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+nav a[aria-current="page"] {
+  background: #171717;
+  color: white;
+}
+header {
+  padding: clamp(28px, 6vw, 65px) 0 22px;
+}
+h1 {
+  font-size: clamp(44px, 9vw, 85px);
+  letter-spacing: -0.075em;
+  line-height: 1;
+  margin: 0;
+}
+h1 span {
+  color: #888;
+}
+header p,
+article > p {
+  color: #525252;
+}
+form,
+article {
+  background: white;
+  border: 1px solid #bdbdbd;
+  padding: clamp(16px, 4vw, 30px);
+}
+label[for] {
+  display: block;
+  font-weight: 650;
+}
+input,
+button,
+select {
+  font: inherit;
+}
+input,
+select {
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+#title,
+select {
+  border: 1px solid #888;
+  padding: 10px 12px;
+  border-radius: 0;
+  background: white;
+  color: #111;
+}
+.entry {
+  gap: 8px;
+  margin: 9px 0 14px;
+}
+#title {
+  min-width: 0;
+  flex: 1;
+}
+.entry button {
+  border: 1px solid #111;
+  background: #111;
+  color: white;
+  padding: 10px 15px;
+}
+.entry button:disabled {
+  background: #eee;
+  color: #666;
+  border-color: #ccc;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  justify-content: space-between;
+  margin: 28px 0 12px;
+  gap: 12px;
+}
+h2 small {
+  font: 14px / 1.4 monospace;
+  letter-spacing: 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  border-top: 2px solid;
+  margin-bottom: 32px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 4px;
+  border: 0;
+  border-bottom: 1px solid #ccc;
+  background: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.row:hover {
+  background: #eee;
+}
+.row[aria-pressed="true"] {
+  color: #666;
+  text-decoration: line-through;
+}
+footer {
+  margin-top: 32px;
+  border-top: 1px solid #bbb;
+  padding-top: 16px;
+  font-size: 14px;
+}
+select {
+  margin: 8px 0 18px;
+}
+article h2 {
+  margin-top: 0;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 18px 0;
+  font-variant-numeric: tabular-nums;
+}
+.bar div {
+  grid-column: span 2;
+  background: #eee;
+  height: 7px;
+  margin-top: 5px;
+}
+.bar b {
+  display: block;
+  height: 100%;
+  background: #272727;
+}
+dl {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px solid #ccc;
+  padding-top: 14px;
+  gap: 10px;
+}
+dt {
+  font-size: 13px;
+  color: #555;
+}
+dd {
+  font: 22px / 1.6 monospace;
+  margin: 0;
+}
