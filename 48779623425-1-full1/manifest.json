@@ -1,0 +1,296 @@
+{
+  "started": "2026-12-11T12:12:24.957Z",
+  "finished": "2026-12-11T12:12:51.344Z",
+  "profile": "full",
+  "commit": "3d6ee069d4eb7eadc97f4df01e19a336f1225520",
+  "config": {
+    "seed": 3103,
+    "blocks": 10,
+    "warmup": 5,
+    "operations": 20,
+    "sizes": {
+      "A": 100,
+      "A2": 100,
+      "B": 1000
+    },
+    "thresholdMs": 2,
+    "bootstrap": 10000,
+    "aaRepetitions": 10,
+    "driverCpuLimitPct": 80,
+    "shortBlocks": 3,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "chromium": "160.0.8195.19",
+  "node": "v24.21.0",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "host": {
+    "Architecture": "x86_64",
+    "NCPU": 4,
+    "MemTotal": 16760320000,
+    "KernelVersion": "7.0.0-1020-azure",
+    "OperatingSystem": "Ubuntu 24.04.5 LTS",
+    "ServerVersion": "28.0.4"
+  },
+  "limits": {
+    "runner": {
+      "cpus": 2,
+      "mem_limit": "2147483648",
+      "shm_size": "536870912"
+    },
+    "sut": {
+      "cpus": 0.5,
+      "mem_limit": "536870912",
+      "shm_size": null
+    }
+  },
+  "images": {
+    "sut": "sha256:ca7933ef1edb4eba0702b9d8dfabdf4fd0b491f53bee2a1fb20ec040abfbc8f5",
+    "runner": "sha256:24954604c50c02d6323e9bd2cdb301d8814ed87d5a38efdb31a8b3477e3ab623"
+  },
+  "lockSHA256": "0b090508570d68587ae1340ae2b803de5a2ab43a73f974c22571fe86dc99b495",
+  "series": [
+    {
+      "started": "2026-12-11T12:12:26.981Z",
+      "block": 1,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:27.579Z",
+      "block": 2,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:28.206Z",
+      "block": 3,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:28.792Z",
+      "block": 4,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:29.391Z",
+      "block": 5,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:30.000Z",
+      "block": 6,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:30.615Z",
+      "block": 7,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:31.207Z",
+      "block": 8,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:31.827Z",
+      "block": 9,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:32.431Z",
+      "block": 10,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:33.043Z",
+      "block": 1,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:33.630Z",
+      "block": 1,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:34.216Z",
+      "block": 1,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:34.848Z",
+      "block": 2,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:35.444Z",
+      "block": 2,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:36.044Z",
+      "block": 2,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:36.677Z",
+      "block": 3,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:37.263Z",
+      "block": 3,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:37.880Z",
+      "block": 3,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:38.487Z",
+      "block": 4,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:39.075Z",
+      "block": 4,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:39.675Z",
+      "block": 4,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:40.327Z",
+      "block": 5,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:40.929Z",
+      "block": 5,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:41.546Z",
+      "block": 5,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:42.141Z",
+      "block": 6,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:42.783Z",
+      "block": 6,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:43.380Z",
+      "block": 6,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:43.974Z",
+      "block": 7,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:44.564Z",
+      "block": 7,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:45.179Z",
+      "block": 7,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:45.843Z",
+      "block": 8,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:46.431Z",
+      "block": 8,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:47.025Z",
+      "block": 8,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:47.644Z",
+      "block": 9,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T12:12:48.260Z",
+      "block": 9,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:48.841Z",
+      "block": 9,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:49.480Z",
+      "block": 10,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:50.077Z",
+      "block": 10,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T12:12:50.697Z",
+      "block": 10,
+      "label": "B",
+      "size": 1000
+    }
+  ]
+}
