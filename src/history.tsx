@@ -1,18 +1,79 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ciRaw from "../evidence/ci/raw.json";
 import ci from "../evidence/ci/summary.json";
 import localRaw from "../evidence/local/raw.json";
 import local from "../evidence/local/summary.json";
 
-const archive = [
-  { name: "Apple M4 Pro", raw: localRaw, summary: local, folder: "local" },
-  { name: "GitHub Actions", raw: ciRaw, summary: ci, folder: "ci" },
+const repository = "https://github.com/vpkuropatoochka/virentia-ui-lab";
+const pilots = [
+  {
+    id: "local",
+    name: "Apple M4 Pro",
+    ...localRaw,
+    summary: local,
+    runId: "",
+    attempt: "",
+    source: `${repository}/tree/pr3-v1/evidence/local`,
+  },
+  {
+    id: "48766944384-1",
+    name: "GitHub Actions",
+    ...ciRaw,
+    summary: ci,
+    runId: "48766944384",
+    attempt: "1",
+    source: `${repository}/tree/pr3-v1/evidence/ci`,
+  },
 ];
+type Measurement = Pick<
+  (typeof pilots)[number],
+  | "id"
+  | "name"
+  | "started"
+  | "commit"
+  | "cpu"
+  | "config"
+  | "summary"
+  | "runId"
+  | "attempt"
+  | "source"
+>;
+const dateFormat = new Intl.DateTimeFormat("ru-RU", {
+  timeZone: "Europe/Moscow",
+  dateStyle: "short",
+  timeStyle: "medium",
+});
 const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 const format = (n: number) => number.format(Math.round(n * 1000) / 1000);
 export function History() {
-  const [index, setIndex] = useState(0);
-  const { name, raw, summary, folder } = archive[index];
+  const [runs, setRuns] = useState<Measurement[]>([pilots[1], pilots[0]]);
+  const [selected, setSelected] = useState("");
+  const [unavailable, setUnavailable] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      const response = await fetch(new URL("history.json", document.baseURI), {
+        signal: controller.signal,
+        cache: "no-cache",
+      });
+      if (!response.ok) throw Error("History unavailable");
+      const history: Measurement[] = await response.json();
+      const entries = new Map(
+        [...pilots, ...history].map((run) => [run.id, run]),
+      );
+      setRuns(
+        [...entries.values()].sort(
+          (a, b) => Date.parse(b.started) - Date.parse(a.started),
+        ),
+      );
+    }
+    load().catch(() => {
+      if (!controller.signal.aborted) setUnavailable(true);
+    });
+    return () => controller.abort();
+  }, []);
+  const run = runs.find((item) => item.id === selected) ?? runs[0];
+  const { name, summary } = run;
   const { A, B } = summary.medianMs;
   return (
     <>
@@ -20,27 +81,50 @@ export function History() {
         <h1>
           Статистика<span>.</span>
         </h1>
-        <p>Архив контрольных измерений ПР3 · версия pr3-v1</p>
+        <p>История измерений · московское время</p>
       </header>
       <label htmlFor="run">Выберите прогон</label>
       <select
         id="run"
-        value={index}
-        onChange={(event) => setIndex(Number(event.target.value))}
+        value={run.id}
+        onChange={(event) => setSelected(event.target.value)}
       >
-        {archive.map((run, i) => (
-          <option key={run.folder} value={i}>
-            {run.name} ·{" "}
-            {new Date(run.raw.started).toLocaleDateString("ru-RU", {
-              timeZone: "Europe/Moscow",
-            })}
+        {runs.map((run) => (
+          <option key={run.id} value={run.id}>
+            {dateFormat.format(new Date(run.started))} · {run.name} ·{" "}
+            {run.commit.slice(0, 7)}
           </option>
         ))}
       </select>
+      {unavailable && (
+        <p role="status">
+          Полный архив недоступен. Показаны сохранённые прогоны пилота.
+        </p>
+      )}
       <article>
         <h2>Задержка обновления DOM</h2>
         <p>
-          {name} · {raw.config.blocks} блоков · медианы, мс
+          {name} · {run.config.blocks} блоков · медианы, мс
+        </p>
+        <p>
+          Версия стенда —{" "}
+          <a href={`${repository}/commit/${run.commit}`}>
+            <code>{run.commit.slice(0, 7)}</code>
+          </a>
+          .{" "}
+          {run.runId && (
+            <a
+              href={
+                repository +
+                "/actions/runs/" +
+                run.runId +
+                "/attempts/" +
+                run.attempt
+              }
+            >
+              Запуск {run.runId}, попытка {run.attempt} ↗
+            </a>
+          )}
         </p>
         {[
           [100, A],
@@ -69,21 +153,14 @@ export function History() {
           </div>
         </dl>
         <p>
-          Порог пилота — {raw.config.thresholdMs} мс.{" "}
-          {summary.BA.ci95[0] > raw.config.thresholdMs
+          Порог пилота — {run.config.thresholdMs} мс.{" "}
+          {summary.BA.ci95[0] > run.config.thresholdMs
             ? "Доверительный интервал целиком выше порога."
-            : summary.BA.ci95[1] < raw.config.thresholdMs
+            : summary.BA.ci95[1] < run.config.thresholdMs
               ? "Доверительный интервал целиком ниже порога."
               : "Интервал включает порог."}
         </p>
-        <a
-          href={
-            "https://github.com/vpkuropatoochka/virentia-ui-lab/tree/pr3-v1/evidence/" +
-            folder
-          }
-        >
-          Исходные измерения ↗
-        </a>
+        <a href={run.source}>Исходные измерения ↗</a>
       </article>
     </>
   );

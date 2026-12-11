@@ -12,6 +12,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   experiment:
+    outputs:
+      attempt: ${{ steps.measurement.outputs.attempt }}
+      measurement_id: ${{ steps.measurement.outputs.id }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -24,18 +27,57 @@ jobs:
       - run: npm run experiment
       - uses: actions/upload-artifact@v4
         with:
-          name: experiment-results
+          name: experiment-results-${{ github.run_attempt }}
           path: results/
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment-history
+          path: archive
+          persist-credentials: false
+      - id: measurement
+        run: |
+          echo "attempt=${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+          echo "id=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - name: Build dated run index
+        run: |
+          mkdir -p "archive/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cp results/*.json "archive/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/"
+          node experiment/history.mjs archive dist/history.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
   deploy:
     needs: experiment
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment-history
+      - uses: actions/download-artifact@v4
+        with:
+          name: experiment-results-${{ needs.experiment.outputs.attempt }}
+          path: incoming
       - name: Publish
         id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: Preserve published measurements
+        env:
+          MEASUREMENT_ID: ${{ needs.experiment.outputs.measurement_id }}
+        run: |
+          mkdir -p "$MEASUREMENT_ID"
+          cp incoming/*.json "$MEASUREMENT_ID/"
+          git add -- "$MEASUREMENT_ID"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive measurement $MEASUREMENT_ID"
+            git push origin HEAD:experiment-history
+          fi
