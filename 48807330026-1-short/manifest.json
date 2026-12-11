@@ -1,0 +1,170 @@
+{
+  "started": "2026-12-11T14:55:10.976Z",
+  "finished": "2026-12-11T14:55:26.254Z",
+  "profile": "short",
+  "commit": "4832abf47f4d05e41f4ce1270d96d4465769c801",
+  "config": {
+    "seed": 3103,
+    "blocks": 3,
+    "warmup": 5,
+    "operations": 20,
+    "sizes": {
+      "A": 100,
+      "A2": 100,
+      "B": 1000
+    },
+    "thresholdMs": 2,
+    "bootstrap": 10000,
+    "aaRepetitions": 10,
+    "driverCpuLimitPct": 80,
+    "shortBlocks": 3,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "chromium": "160.0.8195.19",
+  "node": "v24.21.0",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "host": {
+    "Architecture": "x86_64",
+    "NCPU": 4,
+    "MemTotal": 16760320000,
+    "KernelVersion": "7.0.0-1020-azure",
+    "OperatingSystem": "Ubuntu 24.04.5 LTS",
+    "ServerVersion": "28.0.4"
+  },
+  "limits": {
+    "runner": {
+      "cpus": 2,
+      "mem_limit": "2147483648",
+      "shm_size": "536870912"
+    },
+    "sut": {
+      "cpus": 0.5,
+      "mem_limit": "536870912",
+      "shm_size": null
+    }
+  },
+  "images": {
+    "sut": "sha256:bd71c01de9b38de449ee1b8729a0d5a9c8937db1d77396f07adbb92a74b1d514",
+    "runner": "sha256:701dbe40a02e328e2b7a4790968e9075a72bd0c177afbdbc37c3a2bd5b1e5f13"
+  },
+  "lockSHA256": "0b090508570d68587ae1340ae2b803de5a2ab43a73f974c22571fe86dc99b495",
+  "series": [
+    {
+      "started": "2026-12-11T14:55:13.130Z",
+      "block": 1,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:13.823Z",
+      "block": 2,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:14.514Z",
+      "block": 3,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:15.198Z",
+      "block": 4,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:15.867Z",
+      "block": 5,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:16.566Z",
+      "block": 6,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:17.233Z",
+      "block": 7,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:17.931Z",
+      "block": 8,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:18.597Z",
+      "block": 9,
+      "label": "Y",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:19.264Z",
+      "block": 10,
+      "label": "X",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:19.931Z",
+      "block": 1,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:20.629Z",
+      "block": 1,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:21.299Z",
+      "block": 1,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T14:55:22.017Z",
+      "block": 2,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:22.698Z",
+      "block": 2,
+      "label": "A2",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:23.382Z",
+      "block": 2,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T14:55:24.100Z",
+      "block": 3,
+      "label": "A",
+      "size": 100
+    },
+    {
+      "started": "2026-12-11T14:55:24.780Z",
+      "block": 3,
+      "label": "B",
+      "size": 1000
+    },
+    {
+      "started": "2026-12-11T14:55:25.552Z",
+      "block": 3,
+      "label": "A2",
+      "size": 100
+    }
+  ]
+}
