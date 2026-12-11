@@ -1,7 +1,4 @@
-button:focus-visible,
-a:focus-visible,
-select:focus-visible,
-input:focus-visible {
+:focus-visible {
   outline: 2px dashed #111;
   outline-offset: 3px;
 }
