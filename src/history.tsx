@@ -37,7 +37,21 @@ type Measurement = Pick<
   | "runId"
   | "attempt"
   | "source"
->;
+> & {
+  profile?: string;
+  summary: typeof ci & {
+    thresholdSignP?: number;
+    preflight?: { permutationP: number; iqrMs: number };
+    driverMaxPct?: number;
+  };
+};
+function profileLabel(profile?: string) {
+  return profile === "full"
+    ? "ПР4 — полный"
+    : profile === "short"
+      ? "ПР4 — сокращённый"
+      : "ПР3";
+}
 const dateFormat = new Intl.DateTimeFormat("ru-RU", {
   timeZone: "Europe/Moscow",
   dateStyle: "short",
@@ -91,8 +105,8 @@ export function History() {
       >
         {runs.map((run) => (
           <option key={run.id} value={run.id}>
-            {dateFormat.format(new Date(run.started))} · {run.name} ·{" "}
-            {run.commit.slice(0, 7)}
+            {dateFormat.format(new Date(run.started))} ·{" "}
+            {profileLabel(run.profile)} · {run.name} · {run.commit.slice(0, 7)}
           </option>
         ))}
       </select>
@@ -104,7 +118,8 @@ export function History() {
       <article>
         <h2>Задержка обновления DOM</h2>
         <p>
-          {name} · {run.config.blocks} блоков · медианы, мс
+          {profileLabel(run.profile)} · {name} · {run.config.blocks} блоков ·
+          медианы, мс
         </p>
         <p>
           Версия стенда —{" "}
@@ -160,6 +175,26 @@ export function History() {
               ? "Доверительный интервал целиком ниже порога."
               : "Интервал включает порог."}
         </p>
+        {summary.preflight && (
+          <p>
+            Проверка A/A (5 + 5): p = {format(summary.preflight.permutationP)}.
+            Шум (IQR): {format(summary.preflight.iqrMs)} мс. CPU драйвера:{" "}
+            {format(summary.driverMaxPct ?? 0)}%.{" "}
+            {run.profile === "full" && (
+              <>
+                Односторонний тест порога: p ={" "}
+                {summary.thresholdSignP?.toPrecision(3)}.
+              </>
+            )}
+          </p>
+        )}
+        {run.profile && run.profile !== "pr3" && (
+          <p>
+            <a href={`${run.source.replace("/tree/", "/blob/")}/plots.png`}>
+              Графики распределения и стабильности ↗
+            </a>
+          </p>
+        )}
         <a href={run.source}>Исходные измерения ↗</a>
       </article>
     </>

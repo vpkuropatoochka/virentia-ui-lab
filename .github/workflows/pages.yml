@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        description: Серии измерений
+        default: full
+        options: [full, short]
 permissions:
   contents: read
   pages: write
@@ -23,8 +29,17 @@ jobs:
           node-version: '24.21.0'
       - run: npm ci
       - run: npm run check
-      - run: npx playwright install --with-deps chromium --only-shell
-      - run: npm run experiment
+      - run: npm run build
+      - name: Run isolated Compose experiments
+        env:
+          REQUESTED: ${{ inputs.profile || 'short' }}
+        run: |
+          if [ "$REQUESTED" = full ]; then
+            PROFILE=full SERIES_ID="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-full1" make experiment
+            PROFILE=full SERIES_ID="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-full2" make experiment
+          else
+            PROFILE=short SERIES_ID="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-short" make experiment
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: experiment-results-${{ github.run_attempt }}
@@ -40,8 +55,7 @@ jobs:
           echo "id=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - name: Build dated run index
         run: |
-          mkdir -p "archive/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          cp results/*.json "archive/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/"
+          cp -R results/. archive/
           node experiment/history.mjs archive dist/history.json
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -72,9 +86,12 @@ jobs:
         env:
           MEASUREMENT_ID: ${{ needs.experiment.outputs.measurement_id }}
         run: |
-          mkdir -p "$MEASUREMENT_ID"
-          cp incoming/*.json "$MEASUREMENT_ID/"
-          git add -- "$MEASUREMENT_ID"
+          for series in incoming/"$MEASUREMENT_ID"-*; do
+            folder=$(basename "$series")
+            mkdir -p "$folder"
+            cp "$series"/* "$folder/"
+            git add -- "$folder"
+          done
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git diff --cached --quiet; then

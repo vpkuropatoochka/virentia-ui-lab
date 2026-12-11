@@ -3,17 +3,22 @@ import { join } from "node:path";
 
 const [directory, output] = process.argv.slice(2);
 const runs = readdirSync(directory, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && /^\d+-\d+$/.test(entry.name))
+  .filter(
+    (entry) =>
+      entry.isDirectory() &&
+      /^\d+-\d+(?:-(?:full[12]|short))?$/.test(entry.name),
+  )
   .map(({ name }) => {
     const [runId, attempt] = name.split("-");
     const read = (file) =>
       JSON.parse(readFileSync(join(directory, name, file), "utf8"));
-    const { started, commit, config, cpu } = read("raw.json");
+    const { started, commit, config, cpu, profile } = read("raw.json");
     return {
       id: name,
       runId,
       attempt,
       name: "GitHub Actions",
+      profile: profile ?? "pr3",
       started,
       commit,
       config,
